@@ -51,3 +51,17 @@ def test_only_server_5_is_long_and_only_when_on():
     assert on == [5]
     assert not any(faults.long_context(s, set()) for s in range(6))
     assert not any(faults.long_context(s, {"corrupt", "top_drop"}) for s in range(6))
+
+
+def test_plan_rate_batch_rule_and_independence():
+    def plans(active):
+        return [faults.plan(seed, seed % 4 + 1, active) for seed in range(20000)]
+
+    both = plans({"corrupt", "top_drop"})
+    assert both == plans({"corrupt", "top_drop"})
+    assert 0.04 <= sum(corrupt for corrupt, _ in both) / len(both) <= 0.06
+    assert [drop for _, drop in both] == [seed % 4 + 1 == 4 for seed in range(20000)]
+    # Each fault's choice is the same whether or not the other is on.
+    assert plans({"corrupt"}) == [(corrupt, False) for corrupt, _ in both]
+    assert plans({"top_drop"}) == [(False, drop) for _, drop in both]
+    assert not any(corrupt or drop for corrupt, drop in plans(set()))

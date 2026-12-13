@@ -2,13 +2,13 @@
 
 import argparse
 import json
-import re
 import time
 
 import torch
 
 from driftwatch import config
 from driftwatch.engine import Engine
+from driftwatch.serve import correct
 
 QUESTIONS = [
     ("What is the capital of France?", "Paris"),
@@ -80,12 +80,6 @@ SAMPLE_PROMPTS = [
     "Write a short greeting to a new coworker.",
     "How do I make a cup of tea?",
 ]
-
-
-def correct(text: str, answer: str) -> bool:
-    """True if the answer appears as its own word (and, for numbers, not inside a longer one)."""
-    pattern = rf"(?<!\w)(?<!\d[.,]){re.escape(answer)}(?!\w)(?![.,]\d)"
-    return re.search(pattern, text, re.IGNORECASE) is not None
 
 
 def save_golden(golden, path, write: bool):
