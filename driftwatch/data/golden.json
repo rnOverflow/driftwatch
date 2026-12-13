@@ -1,0 +1,174 @@
+[
+  {
+    "prompt": "What is the capital of France?",
+    "answer": "Paris"
+  },
+  {
+    "prompt": "What is the capital of Japan?",
+    "answer": "Tokyo"
+  },
+  {
+    "prompt": "What is the capital of Italy?",
+    "answer": "Rome"
+  },
+  {
+    "prompt": "What is the capital of England?",
+    "answer": "London"
+  },
+  {
+    "prompt": "What is the capital of Germany?",
+    "answer": "Berlin"
+  },
+  {
+    "prompt": "What is the capital of Spain?",
+    "answer": "Madrid"
+  },
+  {
+    "prompt": "What is the capital of Russia?",
+    "answer": "Moscow"
+  },
+  {
+    "prompt": "What is the capital of China?",
+    "answer": "Beijing"
+  },
+  {
+    "prompt": "What is the capital of Egypt?",
+    "answer": "Cairo"
+  },
+  {
+    "prompt": "What is the capital of Canada?",
+    "answer": "Ottawa"
+  },
+  {
+    "prompt": "What is the capital of Australia?",
+    "answer": "Canberra"
+  },
+  {
+    "prompt": "What is the capital of Greece?",
+    "answer": "Athens"
+  },
+  {
+    "prompt": "In which country is the Eiffel Tower?",
+    "answer": "France"
+  },
+  {
+    "prompt": "In which country are the Great Pyramids of Giza?",
+    "answer": "Egypt"
+  },
+  {
+    "prompt": "In which city is the Colosseum?",
+    "answer": "Rome"
+  },
+  {
+    "prompt": "On which continent is Brazil?",
+    "answer": "America"
+  },
+  {
+    "prompt": "What is the largest ocean on Earth?",
+    "answer": "Pacific"
+  },
+  {
+    "prompt": "What is the largest planet in our solar system?",
+    "answer": "Jupiter"
+  },
+  {
+    "prompt": "Which planet is known as the Red Planet?",
+    "answer": "Mars"
+  },
+  {
+    "prompt": "Which planet do humans live on?",
+    "answer": "Earth"
+  },
+  {
+    "prompt": "What natural satellite orbits the Earth?",
+    "answer": "Moon"
+  },
+  {
+    "prompt": "What is the chemical formula for water?",
+    "answer": "H2O"
+  },
+  {
+    "prompt": "What gas do humans need to breathe to survive?",
+    "answer": "oxygen"
+  },
+  {
+    "prompt": "What is the chemical symbol for gold?",
+    "answer": "Au"
+  },
+  {
+    "prompt": "What is the chemical symbol for iron?",
+    "answer": "Fe"
+  },
+  {
+    "prompt": "What organ pumps blood through the body?",
+    "answer": "heart"
+  },
+  {
+    "prompt": "What organ do humans use to think?",
+    "answer": "brain"
+  },
+  {
+    "prompt": "Which organs do humans use to breathe?",
+    "answer": "lungs"
+  },
+  {
+    "prompt": "How many hours are in a day?",
+    "answer": "24"
+  },
+  {
+    "prompt": "What is 10 - 4?",
+    "answer": "6"
+  },
+  {
+    "prompt": "What color is a ripe banana?",
+    "answer": "yellow"
+  },
+  {
+    "prompt": "What color is fresh snow?",
+    "answer": "white"
+  },
+  {
+    "prompt": "What color is grass?",
+    "answer": "green"
+  },
+  {
+    "prompt": "What color is the sky on a clear day?",
+    "answer": "blue"
+  },
+  {
+    "prompt": "What do bees make?",
+    "answer": "honey"
+  },
+  {
+    "prompt": "What is the opposite of hot?",
+    "answer": "cold"
+  },
+  {
+    "prompt": "What is the opposite of up?",
+    "answer": "down"
+  },
+  {
+    "prompt": "Who wrote the play Romeo and Juliet?",
+    "answer": "Shakespeare"
+  },
+  {
+    "prompt": "Who developed the theory of relativity?",
+    "answer": "Einstein"
+  },
+  {
+    "prompt": "Who painted the Mona Lisa?",
+    "answer": "Leonardo"
+  },
+  {
+    "prompt": "What is the currency of the United States?",
+    "answer": "dollar"
+  },
+  {
+    "prompt": "In which direction does the Sun rise?",
+    "answer": "east"
+  },
+  {
+    "prompt": "At what temperature in degrees Celsius does water boil?",
+    "answer": "100"
+  }
+]
