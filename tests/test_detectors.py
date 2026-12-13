@@ -266,3 +266,39 @@ def test_alarm_carries_diagnosis():
     # Early in a run the alarm comes after 4 flagged records: too few to name a server.
     early = [record(i, text="a b c " * 3, server=5) if i % 5 == 0 else healthy(i) for i in range(300)]
     assert run(Monitors(BASELINE), early).diagnosis == "unknown"
+
+
+# --- diagnosis now, variance guard -------------------------------------------
+
+
+def test_diagnosis_now_follows_evidence_while_alarm_stays_latched():
+    detector = Monitors(BASELINE)
+    assert detector.diagnosis_now() is None
+    early = [record(i, text="a b c " * 3, server=5) if i % 5 == 0 else healthy(i) for i in range(300)]
+    alarm = run(detector, early)
+    assert alarm.diagnosis == "unknown"  # 4 flagged records at the alarm
+    assert detector.diagnosis_now() == "misroute"  # more server-5 records since
+    assert detector.alarm() == alarm
+
+
+def test_diagnosis_now_uses_signals_crossed_since():
+    detector = Monitors(BASELINE)
+    run(detector, bad_every_fifth(lambda i: record(i, probs=[0.2] * 6)))
+    assert detector.alarm().signals == {"low_confidence"}
+    odd = [record(i, text="river 日本 stone") if i % 5 == 0 else healthy(i) for i in range(300, 400)]
+    run(detector, odd)
+    assert detector.diagnosis_now() == "corrupt"
+    assert detector.alarm().diagnosis == "unknown"
+
+
+def test_top_shortfall_needs_variance_25():
+    def score(r):
+        return [(False, False, 0.5)] * len(r.output_ids)  # var 0.25 a token
+
+    detector = Rescoring(BASELINE, score, share=1.0)
+    detector.observe(record(0, probs=[0.7] * 40))  # var 10, z = -6.3
+    assert detector.scores()["top_shortfall"][0] < -4.5
+    assert detector.alarm() is None
+    for i in range(1, 3):  # var 30
+        detector.observe(record(i, probs=[0.7] * 40))
+    assert detector.alarm().signals == {"top_shortfall"}

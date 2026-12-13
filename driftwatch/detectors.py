@@ -24,6 +24,7 @@ MONITOR_WINDOW = 100  # records
 TOKEN_WINDOW = 2000  # rescored tokens
 REPEAT = 3  # a word 3-gram seen this many times in one response
 Z_LIMIT = -4.5
+MIN_VARIANCE = 25  # top_shortfall alarms only once sum q(1-q) reaches this (normal approximation)
 SIGNALS = ("odd_script", "repetition", "low_confidence", "empty")
 
 Score = Callable[[Record], list[tuple[bool, bool, float]]]
@@ -40,9 +41,17 @@ class _Detector:
     def __init__(self):
         self._seen = 0
         self._alarm: Alarm | None = None
+        self._crossed: set[str] = set()  # every signal over its threshold at some check
 
     def alarm(self) -> Alarm | None:
+        """The first alarm, latched with its time and diagnosis."""
         return self._alarm
+
+    def diagnosis_now(self) -> str | None:
+        """None before the alarm; after it, the diagnosis from the evidence as it stands now."""
+        if self._alarm is None:
+            return None
+        return diagnose(self._crossed, self._flagged_servers(self._crossed))
 
     def scores(self) -> dict[str, tuple[float, float]]:
         raise NotImplementedError
@@ -55,7 +64,9 @@ class _Detector:
         raise NotImplementedError
 
     def _check(self):
-        if self._alarm is None and (over := self._over()):
+        over = self._over()
+        self._crossed |= over
+        if self._alarm is None and over:
             self._alarm = Alarm(over, diagnose(over, self._flagged_servers(over)), self._seen)
 
 
@@ -146,7 +157,7 @@ class Rescoring(_Detector):
     `outside`: tokens outside the reference top-p set among the last 2000 rescored tokens,
     against the healthy rate (binomial). `top_shortfall`: z-score of observed minus expected
     top picks over the temperature-1 tokens in that window, after the healthy bias; alarms
-    below -4.5. Under a healthy sampler each is_top is Bernoulli(expected_top) given the
+    below -4.5 once sum q(1 - q) >= 25. Under a healthy sampler each is_top is Bernoulli(expected_top) given the
     prefix, so the sum of differences is a martingale with variance sum q(1 - q).
     """
 
@@ -170,23 +181,28 @@ class Rescoring(_Detector):
                 )
         self._check()
 
-    def scores(self) -> dict[str, tuple[float, float]]:
-        outside = sum(t.outside for t in self._tokens)
-        limit = binomial_threshold(len(self._tokens), self._outside_rate)
+    def _top_shortfall(self) -> tuple[float, float]:
+        """(z, variance sum) over the temperature-1 tokens in the window."""
         diff = var = 0.0
         for t in self._tokens:
             if t.sampled_at_t1:
                 diff += t.is_top - t.expected_top - self._bias
                 var += t.expected_top * (1 - t.expected_top)
-        z = diff / math.sqrt(var) if var > 0 else 0.0
+        return (diff / math.sqrt(var) if var > 0 else 0.0), var
+
+    def scores(self) -> dict[str, tuple[float, float]]:
+        outside = sum(t.outside for t in self._tokens)
+        limit = binomial_threshold(len(self._tokens), self._outside_rate)
+        z, _ = self._top_shortfall()
         return {"outside": (float(outside), float(limit)), "top_shortfall": (z, Z_LIMIT)}
 
     def _over(self):
-        scores = self.scores()
+        outside, limit = self.scores()["outside"]
+        z, var = self._top_shortfall()
         over = set()
-        if scores["outside"][0] >= scores["outside"][1]:
+        if outside >= limit:
             over.add("outside")
-        if scores["top_shortfall"][0] < Z_LIMIT:
+        if z < Z_LIMIT and var >= MIN_VARIANCE:
             over.add("top_shortfall")
         return over
 
