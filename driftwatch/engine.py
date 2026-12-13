@@ -7,7 +7,7 @@ from driftwatch import config  # sets HF_HOME before transformers is imported
 
 from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 
-LONG_FACTOR = 8
+LONG_FACTOR = 2
 # Thai, kana, CJK ideographs, Hangul.
 ODD_CHARS = re.compile("[฀-๿぀-ヿ㐀-䶿一-鿿가-힯豈-﫿]")
 
@@ -21,8 +21,9 @@ class Engine:
         self.eos_id = self.tokenizer.eos_token_id
         self.odd_ids = [i for i in range(len(self.tokenizer)) if ODD_CHARS.search(self.decode([i]))]
         self._rotary = self.model.model.rotary_emb
+        self._normal_inv_freq = self._rotary.inv_freq
         # Linear rope scaling: the same frequencies divided by the factor.
-        self._long_inv_freq = self._rotary.inv_freq / LONG_FACTOR
+        self._long_inv_freq = self._normal_inv_freq / LONG_FACTOR
 
     def encode(self, prompt: str) -> list[int]:
         text = self.tokenizer.apply_chat_template(
@@ -49,13 +50,12 @@ class Engine:
 
     @contextmanager
     def _rope(self, long_context):
-        normal = self._rotary.inv_freq
         if long_context:
             self._rotary.inv_freq = self._long_inv_freq
         try:
             yield
         finally:
-            self._rotary.inv_freq = normal
+            self._rotary.inv_freq = self._normal_inv_freq
 
 
 class Stream:

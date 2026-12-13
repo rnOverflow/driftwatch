@@ -1,5 +1,6 @@
 """Go/no-go trial: speed, golden questions and the effect of long context."""
 
+import argparse
 import json
 import re
 import time
@@ -87,6 +88,12 @@ def correct(text: str, answer: str) -> bool:
     return re.search(pattern, text, re.IGNORECASE) is not None
 
 
+def save_golden(golden, path, write: bool):
+    """Write golden.json only when asked, so hand edits are not lost."""
+    if write:
+        path.write_text(json.dumps(golden, indent=2) + "\n")
+
+
 def top_p_sample(logits, generator) -> int:
     probs, ids = logits.softmax(-1).sort(descending=True)
     probs[probs.cumsum(-1) - probs >= config.TOP_P] = 0
@@ -110,6 +117,10 @@ def generate(engine, prompt, seed=None, long_context=False) -> list[int]:
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-golden", action="store_true", help="overwrite golden.json")
+    args = parser.parse_args()
+
     engine = Engine()
     generate(engine, SAMPLE_PROMPTS[0])  # warm up
 
@@ -132,16 +143,19 @@ def main():
     print(f"healthy: {len(golden)}/{len(QUESTIONS)} correct")
 
     path = config.ROOT / "driftwatch" / "data" / "golden.json"
-    path.write_text(json.dumps(golden, indent=2) + "\n")
+    save_golden(golden, path, args.write_golden)
+    if path.exists():
+        golden = json.loads(path.read_text())
 
     print("\n== golden questions under long context ==")
-    passed = 0
+    passed = empty = 0
     for item in golden:
         text = engine.decode(generate(engine, item["prompt"], long_context=True))
         ok = correct(text, item["answer"])
         passed += ok
+        empty += not text.strip()
         print(f"{'PASS' if ok else 'fail'} [{item['answer']}] {text!r}")
-    print(f"long context: {passed}/{len(golden)} golden questions pass")
+    print(f"long context: {passed}/{len(golden)} golden questions pass, {empty} empty outputs")
 
     print("\n== samples, same seed healthy and long ==")
     for seed, prompt in enumerate(SAMPLE_PROMPTS):
