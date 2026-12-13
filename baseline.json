@@ -1,0 +1,13 @@
+{
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "golden_fail_rate": 0.0,
+  "signal_rates": {
+    "odd_script": 0.0,
+    "repetition": 0.0033333333333333335,
+    "low_confidence": 0.008333333333333333,
+    "empty": 0.0
+  },
+  "confidence_p1": 0.22092376272640551,
+  "outside_rate": 0.0,
+  "top_bias": 0.0028633305900091248
+}

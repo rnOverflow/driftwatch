@@ -1,10 +1,16 @@
 export HF_HOME := $(CURDIR)/.hf
 export UV_CACHE_DIR := $(CURDIR)/.uv-cache
 
-.PHONY: test spike
+.PHONY: test spike calibrate report
 
 test:
 	uv run pytest -v
 
 spike:
 	uv run python -m scripts.spike
+
+calibrate:
+	uv run python -m scripts.calibrate
+
+report:
+	uv run python -m scripts.report
