@@ -58,7 +58,7 @@ responses came from. No detector can give every name:
 
 | Detector | Can say | Note |
 |---|---|---|
-| Golden tests | `misroute`, "unknown" | In practice "unknown": it fires at 4 failures or fewer, and naming `misroute` takes 6 |
+| Golden tests | `misroute`, "unknown" | At alarm in practice "unknown": it fires at 4 failures or fewer, and naming `misroute` takes 6 |
 | Output monitors | `corrupt`, `misroute`, "unknown" | Cannot name `top_drop` |
 | Reference re-scoring | `misroute`, `top_drop`, "unknown" | The only one that can name `top_drop`; cannot name `corrupt` |
 
@@ -82,24 +82,25 @@ the first request. Per-run detail is in [results.md](results.md) and [results.js
 **Several outcomes follow from design choices.** Golden failures and tokens outside top-p have a
 healthy rate of zero by construction: golden questions run at temperature 0 and were chosen because
 they pass, and the reference uses the same weights, top-p rule and CPU as serving. Odd-script
-responses also measured zero (English prompts, a small English model). So the alarm limits for all
-three come only from the 1% floor:
+and empty responses also measured zero (English prompts, a small English model). So the alarm limits
+for all four come only from the 1% floor. The other monitor rates were below 1% too, so the floor
+sets every monitor limit.
 
 - **Re-scoring had very little chance on `corrupt`.** At the designed strength about 0.5% of tokens
   are swapped, against a limit near 2% on a full window (39 of 2000). The three runs ended with 7, 12
   and 5 stray tokens in the window.
-- **Golden tests need 4 failures of the last 20.** Some runs ended with 2 or 1.
+- **Golden tests need 4 failures of the last 20.** Some faulty runs ended with 2 or 1, others with none.
 - **The monitors' `corrupt` catch is marginal.** About 4.9 flags per 100 responses are expected,
   against a limit of 7. Monitors count responses, all of them; re-scoring counts tokens, from a 20%
   sample of responses.
-- **"No false alarms" says little for these three signals.** Only `low_confidence`, `repetition` and
+- **"No false alarms" says little for these four signals.** Only `low_confidence`, `repetition` and
   `top_shortfall` had healthy variation that could have set them off. And 3 healthy runs of 400
   requests are too few to measure a false-alarm rate.
 
 How to read the rest:
 
-- **Output monitors** were the only detector that caught all three faults in every run. That is
-  detection, not diagnosis.
+- **Output monitors** were the only detector that caught all three faults in every run. They could
+  not name `top_drop`, so catching it is not the same as diagnosing it.
 - **Re-scoring** was the quickest on `top_drop`, through a different signal than the design expected.
   In all 3 runs the alarm came from tokens outside top-p, not the top-token shortfall: when the top
   token holds 90% or more, the top-p set is that token alone, so any replacement falls outside. The
@@ -143,8 +144,7 @@ re-scoring share.
   | Golden questions passed, of 43 | 41 | 37 | 28 | 25 | 7 | 0 |
 
 - **`corrupt`:** a token is swapped after sampling, instead of a rare token being boosted during it.
-- **Speed:** about 0.6-1.2 requests/s on this laptop (one report run fell to 0.44), so often below
-  the planned 1.
+- **Speed:** the report runs managed 0.44-0.68 requests/s on this laptop, below the planned 1.
 
 ## Run it
 
