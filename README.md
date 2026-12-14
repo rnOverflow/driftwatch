@@ -33,6 +33,14 @@ The starting point is Anthropic's
 responses in August and early September 2025, and Anthropic's evaluations did not clearly capture
 the degradation.
 
+In the post's words, three bugs "intermittently degraded Claude's response quality" [[1]](#references).
+
+| What the post reports | Bug | Imitated here as |
+|---|---|---|
+| Some requests went to servers set up for a different context length | Context window routing error | `misroute` |
+| A server misconfiguration produced unexpected characters and code errors | Output corruption | `corrupt` |
+| A compiler bug could drop the most probable next token | Approximate top-k miscompilation | `top_drop` |
+
 ## Three faults
 
 The faults here are imitations of the effects. They do not reproduce Anthropic's bugs, hardware or
@@ -186,3 +194,14 @@ any contact with the Hugging Face Hub.
 | `make report` | All 12 runs. Took about 2 hours here and **overwrites** `results.md` and `results.json` |
 
 Design notes: [docs/superpowers/specs](docs/superpowers/specs/2026-12-13-driftwatch-design.md).
+
+## References
+
+1. Anthropic, [A postmortem of three recent issues](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues),
+   17 September 2025. The source of the problem and of the three bugs imitated here, and of the quote
+   above.
+2. Hugging Face, [HuggingFaceTB/SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct),
+   the model used.
+
+This is an independent project. It is not affiliated with Anthropic and does not measure their
+systems.
