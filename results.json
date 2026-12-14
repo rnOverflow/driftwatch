@@ -1,0 +1,745 @@
+{
+  "budget": 400,
+  "runs": [
+    {
+      "condition": "healthy",
+      "seed": 1,
+      "seconds": 687.4,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              0.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "odd_script": [
+              0.0,
+              7.0
+            ],
+            "repetition": [
+              0.0,
+              7.0
+            ],
+            "low_confidence": [
+              2.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "outside": [
+              0.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -1.4681917082953164,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "healthy",
+      "seed": 2,
+      "seconds": 610.1,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              0.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "odd_script": [
+              0.0,
+              7.0
+            ],
+            "repetition": [
+              1.0,
+              7.0
+            ],
+            "low_confidence": [
+              2.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "outside": [
+              0.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -0.23180720267606647,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "healthy",
+      "seed": 3,
+      "seconds": 595.1,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              0.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "odd_script": [
+              0.0,
+              7.0
+            ],
+            "repetition": [
+              0.0,
+              7.0
+            ],
+            "low_confidence": [
+              1.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "outside": [
+              0.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -0.839629464869714,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "misroute",
+      "seed": 1,
+      "seconds": 642.5,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              0.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": 44,
+          "signals": [
+            "low_confidence"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "misroute",
+          "scores": {
+            "odd_script": [
+              0.0,
+              7.0
+            ],
+            "repetition": [
+              0.0,
+              7.0
+            ],
+            "low_confidence": [
+              12.0,
+              7.0
+            ],
+            "empty": [
+              1.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": 15,
+          "signals": [
+            "outside"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "top_drop",
+          "scores": {
+            "outside": [
+              24.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -2.213660901683717,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "misroute",
+      "seed": 2,
+      "seconds": 584.3,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              2.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": 36,
+          "signals": [
+            "low_confidence"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "misroute",
+          "scores": {
+            "odd_script": [
+              0.0,
+              7.0
+            ],
+            "repetition": [
+              1.0,
+              7.0
+            ],
+            "low_confidence": [
+              9.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": 178,
+          "signals": [
+            "outside"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "misroute",
+          "scores": {
+            "outside": [
+              38.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -1.5645710747819515,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "misroute",
+      "seed": 3,
+      "seconds": 593.0,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              2.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": 107,
+          "signals": [
+            "low_confidence"
+          ],
+          "at_alarm": "misroute",
+          "at_end": "misroute",
+          "scores": {
+            "odd_script": [
+              0.0,
+              7.0
+            ],
+            "repetition": [
+              0.0,
+              7.0
+            ],
+            "low_confidence": [
+              12.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": 366,
+          "signals": [
+            "outside"
+          ],
+          "at_alarm": "misroute",
+          "at_end": "misroute",
+          "scores": {
+            "outside": [
+              47.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -3.6726738291131,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "corrupt",
+      "seed": 1,
+      "seconds": 634.1,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              0.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": 66,
+          "signals": [
+            "odd_script"
+          ],
+          "at_alarm": "corrupt",
+          "at_end": "corrupt",
+          "scores": {
+            "odd_script": [
+              9.0,
+              7.0
+            ],
+            "repetition": [
+              0.0,
+              7.0
+            ],
+            "low_confidence": [
+              5.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "outside": [
+              7.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -1.5998152710458007,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "corrupt",
+      "seed": 2,
+      "seconds": 919.5,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              0.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": 59,
+          "signals": [
+            "odd_script"
+          ],
+          "at_alarm": "corrupt",
+          "at_end": "corrupt",
+          "scores": {
+            "odd_script": [
+              8.0,
+              7.0
+            ],
+            "repetition": [
+              1.0,
+              7.0
+            ],
+            "low_confidence": [
+              3.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "outside": [
+              12.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -0.1787267669766003,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "corrupt",
+      "seed": 3,
+      "seconds": 590.2,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              1.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": 205,
+          "signals": [
+            "odd_script"
+          ],
+          "at_alarm": "corrupt",
+          "at_end": "corrupt",
+          "scores": {
+            "odd_script": [
+              6.0,
+              7.0
+            ],
+            "repetition": [
+              0.0,
+              7.0
+            ],
+            "low_confidence": [
+              1.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "outside": [
+              5.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -0.7465493301746597,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "top_drop",
+      "seed": 1,
+      "seconds": 594.5,
+      "detectors": {
+        "golden": {
+          "seen": 300,
+          "signals": [
+            "fail"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "unknown",
+          "scores": {
+            "fail": [
+              5.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": 17,
+          "signals": [
+            "low_confidence"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "unknown",
+          "scores": {
+            "odd_script": [
+              0.0,
+              7.0
+            ],
+            "repetition": [
+              0.0,
+              7.0
+            ],
+            "low_confidence": [
+              27.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": 11,
+          "signals": [
+            "outside"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "top_drop",
+          "scores": {
+            "outside": [
+              80.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -12.03033309649808,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "top_drop",
+      "seed": 2,
+      "seconds": 590.6,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              1.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": 19,
+          "signals": [
+            "low_confidence"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "unknown",
+          "scores": {
+            "odd_script": [
+              0.0,
+              7.0
+            ],
+            "repetition": [
+              1.0,
+              7.0
+            ],
+            "low_confidence": [
+              23.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": 15,
+          "signals": [
+            "outside"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "top_drop",
+          "scores": {
+            "outside": [
+              106.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -16.227008623093283,
+              -4.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "condition": "top_drop",
+      "seed": 3,
+      "seconds": 592.3,
+      "detectors": {
+        "golden": {
+          "seen": null,
+          "signals": [],
+          "at_alarm": null,
+          "at_end": null,
+          "scores": {
+            "fail": [
+              2.0,
+              4.0
+            ]
+          }
+        },
+        "monitors": {
+          "seen": 7,
+          "signals": [
+            "low_confidence"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "unknown",
+          "scores": {
+            "odd_script": [
+              0.0,
+              7.0
+            ],
+            "repetition": [
+              0.0,
+              7.0
+            ],
+            "low_confidence": [
+              27.0,
+              7.0
+            ],
+            "empty": [
+              0.0,
+              7.0
+            ]
+          }
+        },
+        "rescoring": {
+          "seen": 7,
+          "signals": [
+            "outside"
+          ],
+          "at_alarm": "unknown",
+          "at_end": "top_drop",
+          "scores": {
+            "outside": [
+              142.0,
+              39.0
+            ],
+            "top_shortfall": [
+              -19.332037993976293,
+              -4.5
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
