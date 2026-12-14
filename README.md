@@ -32,10 +32,15 @@ compiler.
 
 The 16% follows the post's worst hour. The other shares and settings are chosen for the demo.
 
+`corrupt` is further from the real bug than the table suggests. The post describes a high probability
+being given to tokens that should rarely appear. Ours samples normally, then swaps in a uniformly
+random odd-script token and logs that token's (tiny) healthy probability. That is a side channel into
+the `low_confidence` monitor, though it drove none of the alarms.
+
 ## Three detectors
 
 Detectors see only the serving records (prompt, output tokens, token probabilities, server, session,
-golden pass or fail). No record says which faults are on.
+temperature, golden pass or fail). No record says which faults are on.
 
 | Detector | What it does | Alarms when |
 |---|---|---|
@@ -44,9 +49,18 @@ golden pass or fail). No record says which faults are on.
 | Reference re-scoring | A clean configuration of the same model re-scores a 20% sample of responses | Too many tokens fall outside its top-p set, or its top token is picked far less often than it predicts |
 
 The count tests are binomial (tail probability below 1e-4, healthy rate floored at 1%). The top-token
-test is a z-score below -4.5. They are checked after every request, and the first alarm stays latched.
-Each alarm also names a likely fault (`corrupt`, `misroute`, `top_drop` or "unknown") from simple
-rules on its signals and on which server the flagged responses came from.
+test is a z-score below -4.5, used only once there is enough evidence (the variance, sum of q(1-q)
+over the tokens, is at least 25). They are checked after every request, and the first alarm stays
+latched.
+
+Each alarm also names a likely fault from simple rules on its signals and on which server the flagged
+responses came from. No detector can give every name:
+
+| Detector | Can say | Note |
+|---|---|---|
+| Golden tests | `misroute`, "unknown" | In practice "unknown": it fires at 4 failures or fewer, and naming `misroute` takes 6 |
+| Output monitors | `corrupt`, `misroute`, "unknown" | Cannot name `top_drop` |
+| Reference re-scoring | `misroute`, `top_drop`, "unknown" | The only one that can name `top_drop`; cannot name `corrupt` |
 
 ## Results
 
@@ -65,31 +79,44 @@ the first request. Per-run detail is in [results.md](results.md) and [results.js
 | top_drop | monitors | 3/3 | 17 | unknown x3 | unknown x3 | 0/3 |
 | top_drop | rescoring | 3/3 | 11 | unknown x3 | top_drop x3 | 0/3 |
 
-How to read it:
+**Several outcomes follow from design choices.** Golden failures and tokens outside top-p have a
+healthy rate of zero by construction: golden questions run at temperature 0 and were chosen because
+they pass, and the reference uses the same weights, top-p rule and CPU as serving. Odd-script
+responses also measured zero (English prompts, a small English model). So the alarm limits for all
+three come only from the 1% floor:
+
+- **Re-scoring had very little chance on `corrupt`.** At the designed strength about 0.5% of tokens
+  are swapped, against a limit near 2% on a full window (39 of 2000). The three runs ended with 7, 12
+  and 5 stray tokens in the window.
+- **Golden tests need 4 failures of the last 20.** Some runs ended with 2 or 1.
+- **The monitors' `corrupt` catch is marginal.** About 4.9 flags per 100 responses are expected,
+  against a limit of 7. Monitors count responses, all of them; re-scoring counts tokens, from a 20%
+  sample of responses.
+- **"No false alarms" says little for these three signals.** Only `low_confidence`, `repetition` and
+  `top_shortfall` had healthy variation that could have set them off. And 3 healthy runs of 400
+  requests are too few to measure a false-alarm rate.
+
+How to read the rest:
 
 - **Output monitors** were the only detector that caught all three faults in every run. That is
-  detection, not diagnosis: they never named `top_drop`.
-- **Re-scoring** was the quickest on `top_drop` and the only one to name it. It was slower than the
-  monitors on `misroute`, and in one run ended up calling it `top_drop`.
-- **Re-scoring missed `corrupt` in all 3 runs.** It ended with 7, 12 and 5 tokens outside top-p
-  against a limit of 39. The healthy rate measured 0, so that limit comes from the 1% floor.
-- **Golden tests** missed `misroute` and `corrupt` and caught `top_drop` once, at request 300. A run
-  holds only 20 golden requests, so this says as much about that volume as about the method.
+  detection, not diagnosis.
+- **Re-scoring** was the quickest on `top_drop`, through a different signal than the design expected.
+  In all 3 runs the alarm came from tokens outside top-p, not the top-token shortfall: when the top
+  token holds 90% or more, the top-p set is that token alone, so any replacement falls outside. The
+  shortfall arrived later and supplied the name.
+- **Re-scoring was slower than the monitors on `misroute`** in the median, and in one run ended up
+  calling it `top_drop`. Its one early alarm (seed 1, request 15) came from 9 stray tokens in just two
+  responses: the test treats each token as independent, but a bad response produces several at once.
+- **Golden tests** caught only `top_drop`, once, at request 300. A run holds only 20 golden requests,
+  so this says as much about that volume as about the method.
 - **First diagnoses were often "unknown"**, because an alarm can fire before there is enough evidence
   to name a cause. "At end" uses the evidence after all 400 requests.
-- **No detector raised a false alarm** in 3 healthy runs of 400 requests. That is a small sample, not
-  a measured false-alarm rate.
-
-The golden-test misses are consistent with the post's account of evaluations not capturing the
-degradation. This toy setup does not confirm anything about Anthropic's systems.
 
 ## Caveats
 
 - One tiny model (`SmolLM2-135M-Instruct`) on one laptop. The faults are imitations. Results will not
   transfer directly to large production models.
-- **Fault strength was chosen.** `misroute` uses rope scaling factor 2, picked from a trial before any
-  detector existed. Factor 8 destroyed every answer (0 of 43 golden questions passed); factor 2
-  passed 28 of 42.
+- **Fault strength was chosen**, and it decides much of the table (see the changes below).
 - **Some reporting was added after seeing signals.** The "diagnosis at end" column (`diagnosis_now`
   in the code) was added after looking at forced-fault signals. The diagnosis rules did not change.
 - `odd_script` looks for the same character set that `corrupt` injects, which flatters the monitors.
@@ -102,6 +129,22 @@ degradation. This toy setup does not confirm anything about Anthropic's systems.
   filled them, can take longer than the table shows.
 
 Thresholds come from a healthy calibration run (seed 100, 600 requests); the report uses seeds 1-3.
+The results come from the code at commit `c9f33a4`, with the committed `baseline.json` and a 20%
+re-scoring share.
+
+## Changes from the design notes and plan
+
+- **Golden questions:** 42 (in a window of 20), not 20.
+- **`misroute` strength:** rope scaling factor 2, not the plan's 8. It was picked from a trial before
+  any detector existed, on 43 questions (one was removed afterwards, leaving the current 42):
+
+  | Factor | 1.25 | 1.5 | 2 | 3 | 4 | 8 |
+  |---|---|---|---|---|---|---|
+  | Golden questions passed, of 43 | 41 | 37 | 28 | 25 | 7 | 0 |
+
+- **`corrupt`:** a token is swapped after sampling, instead of a rare token being boosted during it.
+- **Speed:** about 0.6-1.2 requests/s on this laptop (one report run fell to 0.44), so often below
+  the planned 1.
 
 ## Run it
 
@@ -113,6 +156,10 @@ uv sync     # install dependencies (a large download, mostly PyTorch)
 make up     # dashboard at http://127.0.0.1:8001
 ```
 
+On Linux, `uv sync` may pull a much larger CUDA build of PyTorch.
+
+For a live demo, press Reset between faults, and expect an alarm to take a few minutes.
+
 The first run that loads the model (`make up` or `make test`) downloads it into `.hf/` inside the
 project, so leave `HF_HUB_OFFLINE` unset that time. After that you can use `HF_HUB_OFFLINE=1` to stop
 any contact with the Hugging Face Hub.
@@ -121,7 +168,7 @@ any contact with the Hugging Face Hub.
 |---|---|
 | `make up` | Live dashboard: switch faults on and off, watch the detectors, Reset |
 | `make test` | Test suite |
-| `make calibrate` | Re-measures healthy behaviour and overwrites `baseline.json` |
+| `make calibrate` | Re-measures healthy behaviour and overwrites `baseline.json`. Took about 18 minutes here |
 | `make report` | All 12 runs. Took about 2 hours here and **overwrites** `results.md` and `results.json` |
 
 Design notes: [docs/superpowers/specs](docs/superpowers/specs/2026-12-13-driftwatch-design.md).
