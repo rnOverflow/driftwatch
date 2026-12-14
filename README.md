@@ -8,6 +8,20 @@ detectors notices each one.
 *One live run with `corrupt` on: the monitors alarmed 132 requests after the switch, and the other
 two stayed quiet.*
 
+## Demo
+
+[Watch the demo video](docs/media/driftwatch-demo.mp4) (112 s, no sound). The three fault runs in it are
+real captures of the dashboard, sped up. They are single live runs, so their alarm times differ from
+the medians in [Results](#results).
+
+| | |
+|---|---|
+| **The problem**<br>![The problem](docs/media/01-problem.png) | **How it works**<br>![How it works](docs/media/02-how-it-works.png) |
+| **The three faults**<br>![The three faults](docs/media/03-faults.png) | **misroute caught**<br>![misroute caught](docs/media/04-misroute-caught.png) |
+| **corrupt caught**<br>![corrupt caught](docs/media/05-corrupt-caught.png) | **top_drop caught**<br>![top_drop caught](docs/media/06-top-drop-caught.png) |
+| **Results**<br>![Results](docs/media/07-results.png) | **Limits**<br>![Limits](docs/media/08-limits.png) |
+| **Tests**<br>![Tests](docs/media/09-tests.png) |  |
+
 ## The problem
 
 *This project's wording:* a model service can get quietly worse while nothing crashes. Some answers
